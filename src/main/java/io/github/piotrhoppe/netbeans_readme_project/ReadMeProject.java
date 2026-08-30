@@ -18,7 +18,7 @@ import org.openide.util.lookup.Lookups;
 
 /**
  *
- * @author Piotr Hoppe <piotr.hoppe.00@gmail.com>
+ * @author Piotr Hoppe <piotrhoppe@users.noreply.github.com>
  */
 public class ReadMeProject implements Project {
 
