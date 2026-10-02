@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+
+    Licensed to the Apache Software Foundation (ASF) under one
+    or more contributor license agreements.  See the NOTICE file
+    distributed with this work for additional information
+    regarding copyright ownership.  The ASF licenses this file
+    to you under the Apache License, Version 2.0 (the
+    "License"); you may not use this file except in compliance
+    with the License.  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing,
+    software distributed under the License is distributed on an
+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+    KIND, either express or implied.  See the License for the
+    specific language governing permissions and limitations
+    under the License.
+
+-->
+
+<svg
+   id="New_Vector"
+   width="16"
+   height="16"
+   version="1.1"
+   viewBox="0 0 16 16"
+   sodipodi:docname="project-programmer1.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="68.216827"
+     inkscape:cx="4.720243"
+     inkscape:cy="7.5787753"
+     inkscape:window-width="1920"
+     inkscape:window-height="2069"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="New_Vector" />
+  <!-- Generator: Adobe Illustrator 29.0.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 186)  -->
+  <defs
+     id="defs1">
+    <style
+       id="style1">
+      .st0 {
+        fill: #fbdc7c;
+      }
+
+      .st1 {
+        opacity: .33;
+      }
+    </style>
+  </defs>
+  <polygon
+     class="st0"
+     points="15 14 0 14 0 2 6 2 7.5 4 15 4 15 14"
+     id="polygon1" />
+  <path
+     class="st1"
+     d="M7.5,4l-1.5-2H0v12h15V4h-7.5ZM1,3h4.5l1.125,1.5H1v-1.5ZM14,13H1V5h13v8Z"
+     id="path1" />
+  <path
+     fill-rule="evenodd"
+     clip-rule="evenodd"
+     d="M 8.0002264,5.55552 C 7.976268,5.6240507 7.5270232,7.1447017 7.0019249,8.9348095 6.4768267,10.724917 6.0316503,12.233942 6.0125739,12.288188 c -0.067445,0.192029 0.1133735,0.33108 0.4449955,0.3422 L 6.7935311,12.6416 7.6770125,9.6580869 C 8.1629635,8.0171533 8.6226957,6.4670827 8.6985493,6.2134841 8.7744028,5.9598855 8.8067694,5.7041532 8.7703344,5.6452063 8.666273,5.4769542 8.0527543,5.4054403 8.0002264,5.55552 Z M 3.8818032,7.7594862 2.5732164,9.0704238 3.8818032,10.381362 c 0.7197499,0.721015 1.3519834,1.310937 1.4050538,1.310937 0.1410388,0 0.6743643,-0.5741 0.6743643,-0.725989 0,-0.07133 -0.3959031,-0.527087 -0.8797746,-1.0127664 L 4.201672,9.0704238 5.0814467,8.187304 C 5.5653182,7.7016242 5.9612213,7.2417111 5.9612213,7.1653151 c 0,-0.1500797 -0.5404679,-0.7167664 -0.683586,-0.7167664 -0.047917,0 -0.6760822,0.5899219 -1.3958321,1.3109375 z M 9.1432735,6.7467192 C 8.9843337,6.9106316 8.8543248,7.1032038 8.8543248,7.1745369 c 0,0.071333 0.3959031,0.5270873 0.8797744,1.0127671 L 10.613874,9.0704238 9.7340992,9.9535436 C 9.2502279,10.439223 8.8543248,10.899136 8.8543248,10.975533 c 0,0.150079 0.5404679,0.716766 0.6835862,0.716766 0.047915,0 0.676082,-0.589922 1.395832,-1.310937 L 12.24233,9.0704238 10.933743,7.7594862 C 10.213993,7.0384706 9.5817597,6.4485487 9.5286889,6.4485487 c -0.05307,0 -0.2264756,0.1341677 -0.3854154,0.2981705 z"
+     fill="#ffffff"
+     id="path5"
+     style="stroke-width:0.0904098;fill:#a89453;fill-opacity:1" />
+</svg>

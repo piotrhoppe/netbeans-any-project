@@ -22,7 +22,11 @@ import org.openide.util.lookup.Lookups;
  */
 public class ReadMeProject implements Project {
 
-    private final FileObject projectDirectory;
+    @StaticResource
+    public static final String PROJECT_ICON
+            = "io/github/piotrhoppe/netbeans_readme_project/project-programmer-1.svg";
+
+private final FileObject projectDirectory;
     private final ProjectState state;
     private Lookup lookup;
     
@@ -38,7 +42,7 @@ public class ReadMeProject implements Project {
 
     @Override
     public Lookup getLookup() {
-        if(lookup == null) {
+        if (lookup == null) {
             lookup = Lookups.fixed(new Object[]{
                 new Info(),
                 new ReadMeLogicalView(this),
@@ -49,9 +53,6 @@ public class ReadMeProject implements Project {
     }
 
     private final class Info implements ProjectInformation {
-
-        @StaticResource()
-        public static final String PROJECT_ICON = "io/github/piotrhoppe/netbeans_readme_project/project-github.svg";
 
         @Override
         public Icon getIcon() {
