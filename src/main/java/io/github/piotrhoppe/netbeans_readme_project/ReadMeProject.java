@@ -41,6 +41,7 @@ public class ReadMeProject implements Project {
         if(lookup == null) {
             lookup = Lookups.fixed(new Object[]{
                 new Info(),
+                new ReadMeLogicalView(this),
             });
         }
         
@@ -50,11 +51,11 @@ public class ReadMeProject implements Project {
     private final class Info implements ProjectInformation {
 
         @StaticResource()
-        public static final String CUSTOMER_ICON = "io/github/piotrhoppe/netbeans_readme_project/project-github.svg";
+        public static final String PROJECT_ICON = "io/github/piotrhoppe/netbeans_readme_project/project-github.svg";
 
         @Override
         public Icon getIcon() {
-            return new ImageIcon(ImageUtilities.loadImage(CUSTOMER_ICON));
+            return new ImageIcon(ImageUtilities.loadImage(PROJECT_ICON));
         }
 
         @Override
