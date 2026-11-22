@@ -9,6 +9,7 @@ import javax.swing.Action;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.spi.project.ui.LogicalViewProvider;
 import org.netbeans.spi.project.ui.support.CommonProjectActions;
+import org.openide.actions.FindAction;
 import org.openide.filesystems.FileObject;
 import org.openide.loaders.DataFolder;
 import org.openide.loaders.DataObjectNotFoundException;
@@ -19,6 +20,7 @@ import org.openide.nodes.Node;
 import org.openide.util.Exceptions;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Lookup;
+import org.openide.util.actions.SystemAction;
 import org.openide.util.lookup.Lookups;
 import org.openide.util.lookup.ProxyLookup;
 
@@ -78,10 +80,13 @@ public class ReadMeLogicalView implements LogicalViewProvider {
         public Action[] getActions(boolean arg0) {
             return new Action[]{
                 CommonProjectActions.newFileAction(),
+                null,
                 CommonProjectActions.copyProjectAction(),
                 CommonProjectActions.deleteProjectAction(),
                 CommonProjectActions.customizeProjectAction(),
-                CommonProjectActions.closeProjectAction()
+                CommonProjectActions.closeProjectAction(),
+                null,
+                SystemAction.get(FindAction.class),
             };
         }
 
