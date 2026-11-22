@@ -40,7 +40,7 @@ public class ReadMeProjectFactory implements ProjectFactory2 {
         Path projectDir = Paths.get(projectDirectory.getPath());
 
         try (Stream<Path> files = Files.list(projectDir)) {
-            if (files.filter(Files::isRegularFile).filter(path -> path.getFileName().toString().toLowerCase().contains("readme")).count() > 0) {
+            if (files.filter(Files::isRegularFile).filter(path -> isReadMeFile(path)).count() > 0) {
                 return true;
             }
         } catch (IOException e) {
@@ -57,6 +57,17 @@ public class ReadMeProjectFactory implements ProjectFactory2 {
     @Override
     public void saveProject(Project project) throws IOException, ClassCastException {
 
+    }
+    
+    private boolean isReadMeFile(Path path) {
+//        String fileName = path.getFileName().toString();
+//
+//        return fileName.equalsIgnoreCase("readme") || fileName.equalsIgnoreCase("readme.md");
+        String fileName = path.getFileName().toString().toLowerCase();
+        if (fileName.startsWith("readme") && (fileName.indexOf(".") == 6 || fileName.length() == 6)) {
+            return true;
+        }
+        return false;
     }
 
 }
