@@ -18,7 +18,7 @@ import org.openide.util.ImageUtilities;
  *
  * @author Piotr Hoppe <piotrhoppe@users.noreply.github.com>
  */
-@ServiceProvider(service = ProjectFactory.class)
+@ServiceProvider(service = ProjectFactory.class, position = Integer.MAX_VALUE)
 public class ReadMeProjectFactory implements ProjectFactory2 {
 
     @Override
