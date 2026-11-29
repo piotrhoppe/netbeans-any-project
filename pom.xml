@@ -2,12 +2,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.piotrhoppe</groupId>
-    <artifactId>netbeans-readme-project</artifactId>
+    <artifactId>nb-any-project</artifactId>
     <version>0.0.1</version>
     <packaging>nbm</packaging>
     
-    <name>NetBeans ReadME Project</name>
-    <description>NetBeans ReadME Project</description>
+    <name>Any Project</name>
+    <description>NetBeans Any Project</description>
     <url>https://github.com/piotrhoppe/netbeans-readme-project</url>
     <!--    
     <license>

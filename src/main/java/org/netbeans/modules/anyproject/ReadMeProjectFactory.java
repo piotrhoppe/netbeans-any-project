@@ -1,4 +1,4 @@
-package io.github.piotrhoppe.netbeans_readme_project;
+package org.netbeans.modules.anyproject;
 
 import java.io.IOException;
 import java.nio.file.Files;
