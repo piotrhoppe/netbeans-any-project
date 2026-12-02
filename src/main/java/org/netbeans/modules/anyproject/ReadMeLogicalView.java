@@ -6,19 +6,27 @@ package org.netbeans.modules.anyproject;
 
 import java.awt.Image;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.StringTokenizer;
 import javax.swing.Action;
 import org.netbeans.api.annotations.common.StaticResource;
+import org.netbeans.api.project.FileOwnerQuery;
+import org.netbeans.api.project.Project;
 import org.netbeans.spi.project.ui.LogicalViewProvider;
 import org.netbeans.spi.project.ui.support.CommonProjectActions;
 import org.openide.actions.FindAction;
 import org.openide.filesystems.FileObject;
+import org.openide.filesystems.FileUtil;
 import org.openide.loaders.DataFolder;
+import org.openide.loaders.DataObject;
 import org.openide.loaders.DataObjectNotFoundException;
 import org.openide.nodes.AbstractNode;
 import org.openide.nodes.Children;
 import org.openide.nodes.FilterNode;
 import org.openide.nodes.Node;
+import org.openide.nodes.NodeNotFoundException;
+import org.openide.nodes.NodeOp;
 import org.openide.util.Exceptions;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Lookup;
@@ -57,8 +65,53 @@ public class ReadMeLogicalView implements LogicalViewProvider {
     }
 
     @Override
-    public Node findPath(Node node, Object o) {
+    public Node findPath(Node root, Object target) {
+        Project _project = root.getLookup().lookup(Project.class);
+        if (_project == null) {
+            return null;
+        }
+
+        if (target instanceof FileObject) {
+            FileObject targetFO = (FileObject) target;
+            Project owner = FileOwnerQuery.getOwner(targetFO);
+            if (!_project.equals(owner)) {
+                return null; // Don't waste time if project does not own the fo
+            }
+
+            Node[] rootChildren = root.getChildren().getNodes(true);
+            for (int i = 0; i < rootChildren.length; i++) {
+                Node n = findItem(rootChildren[i], targetFO);
+                if (n != null) {
+                    return n;
+                }
+                DataObject dObj = rootChildren[i].getLookup().lookup(DataObject.class);
+                if (dObj == null) {
+                    continue;
+                }
+                FileObject childFO = dObj.getPrimaryFile();
+                if (targetFO.equals(childFO)) {
+                    return rootChildren[i];
+                }
+            }
+        }
+
         return null;
+    }
+
+    private Node findItem(Node root, FileObject target) {
+        Node resultNode = null;
+        FileObject fileObject = root.getLookup().lookup(FileObject.class);
+        if (fileObject != null && target.equals(fileObject)) {
+            return root;
+        }
+        Node[] children = root.getChildren().getNodes(true);
+        for (Node child : children) {
+            resultNode = findItem(child, target);
+            if (resultNode != null) {
+                break;
+            }    
+        }
+        return resultNode;
     }
 
     private final class ProjectNode extends FilterNode {
