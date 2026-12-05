@@ -9,12 +9,13 @@
     <name>Any Project</name>
     <description>NetBeans Any Project</description>
     <url>https://github.com/piotrhoppe/netbeans-readme-project</url>
-    <!--    
-    <license>
-        <name>Apache License 2.0</name>
-        <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
-        <distribution>repo</distribution>
-    </license>-->
+    <licenses>
+        <license>
+            <name>GPL-3.0-or-later</name>
+            <url>https://www.gnu.org/licenses/gpl-3.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
 
     <developers>
         <developer>
