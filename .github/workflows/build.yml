@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  workflow_call:
+    inputs:
+      release_version:
+        description: Version to use when packaging release artifacts
+        required: false
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: temurin
+          cache: maven
+      - name: Set release version
+        if: inputs.release_version != ''
+        run: mvn -B versions:set -DnewVersion="${{ inputs.release_version }}" -DprocessAllModules
+      - name: Build and validate with Maven
+        run: mvn -B -ntp verify
+
+      - name: Package NBM release archive
+        if: inputs.release_version != ''
+        env:
+          RELEASE_VERSION: ${{ inputs.release_version }}
+        run: |
+          mapfile -t nbm_files < <(find target -maxdepth 1 -type f -name '*.nbm' | sort)
+          if ((${#nbm_files[@]} == 0)); then
+            echo "No NBM files were generated." >&2
+            exit 1
+          fi
+
+          zip -j "nb-any-project-${RELEASE_VERSION}.zip" "${nbm_files[@]}"
+
+      - name: Upload NBM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nb-any-project-nbm
+          path: target/*.nbm
+          if-no-files-found: error
+
+      - name: Upload release archive
+        if: inputs.release_version != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: nb-any-project-release
+          path: nb-any-project-${{ inputs.release_version }}.zip
+          if-no-files-found: error
