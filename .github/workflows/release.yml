@@ -58,7 +58,8 @@ jobs:
           fi
 
   # Enabled once the repository variable PUBLISH_MAVEN_CENTRAL is set to "true"
-  # and the pom.xml has the "release" profile + secrets are configured.
+  # and the secrets (CENTRAL_USERNAME, CENTRAL_PASSWORD, GPG_PRIVATE_KEY,
+  # GPG_PASSPHRASE) are configured in repository settings.
   publish-maven-central:
     if: vars.PUBLISH_MAVEN_CENTRAL == 'true'
     needs:

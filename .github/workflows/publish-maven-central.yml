@@ -20,6 +20,15 @@ on:
       GPG_PASSPHRASE:
         description: Passphrase of the GPG signing key
         required: true
+      NBM_KEYSTORE:
+        description: Base64-encoded NetBeans keystore used to sign the NBM (optional)
+        required: false
+      NBM_KEYSTORE_ALIAS:
+        description: Alias of the key inside the NetBeans keystore (optional)
+        required: false
+      NBM_KEYSTORE_PASSWORD:
+        description: Password of the NetBeans keystore (optional)
+        required: false
 
 jobs:
   publish:
@@ -40,16 +49,41 @@ jobs:
           server-username: CENTRAL_USERNAME
           server-password: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
-          gpg-passphrase: GPG_PASSPHRASE
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
         env:
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
       - name: Set release version
         run: mvn -B versions:set -DnewVersion="${{ inputs.release_version }}" -DprocessAllModules
 
+      # Optional: signs the NBM with a NetBeans keystore. Without the
+      # NBM_KEYSTORE secret the NBM stays unsigned (NetBeans shows a warning).
+      # Note: the `secrets` context is not allowed in a step-level `if`,
+      # so the presence check happens in the script instead.
+      - name: Prepare NBM signing keystore
+        id: keystore
+        env:
+          NBM_KEYSTORE: ${{ secrets.NBM_KEYSTORE }}
+        run: |
+          keystore_file=""
+          if [ -n "$NBM_KEYSTORE" ]; then
+            keystore_file="$RUNNER_TEMP/nbm.keystore"
+            echo "$NBM_KEYSTORE" | base64 -d > "$keystore_file"
+          else
+            echo "NBM_KEYSTORE secret not set - NBM will stay unsigned."
+          fi
+          echo "file=$keystore_file" >> "$GITHUB_OUTPUT"
+
       - name: Publish to Maven Central
+        run: >
+          mvn -B --file pom.xml -P release -DskipTests deploy
+          -Dkeystore="$NBM_KEYSTORE_FILE"
+          -Dkeystorealias="$NBM_KEYSTORE_ALIAS"
+          -Dkeystorepass="$NBM_KEYSTORE_PASSWORD"
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
           CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-        run: mvn -B --file pom.xml -P release -DskipTests deploy
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          NBM_KEYSTORE_FILE: ${{ steps.keystore.outputs.file }}
+          NBM_KEYSTORE_ALIAS: ${{ secrets.NBM_KEYSTORE_ALIAS }}
+          NBM_KEYSTORE_PASSWORD: ${{ secrets.NBM_KEYSTORE_PASSWORD }}
