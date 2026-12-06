@@ -45,7 +45,7 @@ public class ReadMeProjectFactory implements ProjectFactory2 {
 
         return new ProjectManager.Result(
                 projectDirectory.getNameExt(),
-                "io-github-piotrhoppe-readme-project",
+                "org-netbeans-modules-anyproject",
                 ImageUtilities.loadImageIcon(
                         ReadMeProject.PROJECT_ICON,
                         true));

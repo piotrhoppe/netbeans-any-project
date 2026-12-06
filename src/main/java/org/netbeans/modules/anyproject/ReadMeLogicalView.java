@@ -121,7 +121,7 @@ public class ReadMeLogicalView implements LogicalViewProvider {
 
     private final class ProjectNode extends FilterNode {
         @StaticResource()
-        public static final String PROJECT_ICON = "io/github/piotrhoppe/netbeans_readme_project/project-readme.svg";
+        public static final String PROJECT_ICON = "org/netbeans/modules/anyproject/project-readme.svg";
 
         final ReadMeProject project;
 

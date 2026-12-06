@@ -36,7 +36,7 @@ public class ReadMeProject implements Project {
 
     @StaticResource
     public static final String PROJECT_ICON
-            = "io/github/piotrhoppe/netbeans_readme_project/project-readme.svg";
+            = "org/netbeans/modules/anyproject/project-readme.svg";
 
 private final FileObject projectDirectory;
     private final ProjectState state;
