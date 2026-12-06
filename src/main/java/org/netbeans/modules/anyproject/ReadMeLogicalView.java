@@ -18,9 +18,7 @@ package org.netbeans.modules.anyproject;
 
 import java.awt.Image;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.StringTokenizer;
 import javax.swing.Action;
 import org.netbeans.api.annotations.common.StaticResource;
 import org.netbeans.api.project.FileOwnerQuery;
@@ -29,7 +27,6 @@ import org.netbeans.spi.project.ui.LogicalViewProvider;
 import org.netbeans.spi.project.ui.support.CommonProjectActions;
 import org.openide.actions.FindAction;
 import org.openide.filesystems.FileObject;
-import org.openide.filesystems.FileUtil;
 import org.openide.loaders.DataFolder;
 import org.openide.loaders.DataObject;
 import org.openide.loaders.DataObjectNotFoundException;
@@ -37,8 +34,6 @@ import org.openide.nodes.AbstractNode;
 import org.openide.nodes.Children;
 import org.openide.nodes.FilterNode;
 import org.openide.nodes.Node;
-import org.openide.nodes.NodeNotFoundException;
-import org.openide.nodes.NodeOp;
 import org.openide.util.Exceptions;
 import org.openide.util.ImageUtilities;
 import org.openide.util.Lookup;
@@ -70,8 +65,6 @@ public class ReadMeLogicalView implements LogicalViewProvider {
             return new ProjectNode(nodeOfProjectFolder, project);
         } catch (DataObjectNotFoundException donfe) {
             Exceptions.printStackTrace(donfe);
-            //Fallback-the directory couldn't be created -
-            //read-only filesystem or something evil happened
             return new AbstractNode(Children.LEAF);
         }
     }
@@ -87,7 +80,7 @@ public class ReadMeLogicalView implements LogicalViewProvider {
             FileObject targetFO = (FileObject) target;
             Project owner = FileOwnerQuery.getOwner(targetFO);
             if (!_project.equals(owner)) {
-                return null; // Don't waste time if project does not own the fo
+                return null;
             }
 
             Node[] rootChildren = root.getChildren().getNodes(true);
