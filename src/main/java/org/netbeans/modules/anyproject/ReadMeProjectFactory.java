@@ -76,14 +76,8 @@ public class ReadMeProjectFactory implements ProjectFactory2 {
     }
     
     private boolean isReadMeFile(Path path) {
-//        String fileName = path.getFileName().toString();
-//
-//        return fileName.equalsIgnoreCase("readme") || fileName.equalsIgnoreCase("readme.md");
         String fileName = path.getFileName().toString().toLowerCase();
-        if (fileName.startsWith("readme") && (fileName.indexOf(".") == 6 || fileName.length() == 6)) {
-            return true;
-        }
-        return false;
+        return fileName.startsWith("readme") && (fileName.indexOf(".") == 6 || fileName.length() == 6);
     }
 
 }
